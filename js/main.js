@@ -15,7 +15,8 @@ $(document).ready(function() {
   /**
    * Shows the responsive navigation menu on mobile.
    */
-  $("#header > #nav > ul > .icon").click(function() {
+  $("#header > #nav > ul > .icon").click(function(event) {
+    event.preventDefault();
     $("#header > #nav > ul").toggleClass("responsive");
   });
 
@@ -25,6 +26,26 @@ $(document).ready(function() {
    * for Desktop, tablet and mobile.
    */
   if ($(".post").length) {
+    $("#actions a[data-action]").on("mouseenter focus", function() {
+      $("#i-" + this.dataset.action).show();
+    }).on("mouseleave blur", function() {
+      $("#i-" + this.dataset.action).hide();
+    });
+    $("#actions [data-action=share]").click(function(event) {
+      event.preventDefault();
+      $("#share").toggle();
+    });
+    $("#actions [data-action=top], #top-icon-tablet, #actions-footer #top").click(function(event) {
+      event.preventDefault();
+      $("html,body").stop(true).animate({scrollTop: 0}, "fast");
+    });
+    $("#actions-footer [aria-controls]").click(function(event) {
+      event.preventDefault();
+      var panel = $(document.getElementById(this.getAttribute("aria-controls")));
+      panel.toggle();
+      this.setAttribute("aria-expanded", String(panel.is(":visible")));
+    });
+
     var menu = $("#menu");
     var nav = $("#menu > #nav");
     var menuIcon = $("#menu-icon, #menu-icon-tablet");
@@ -99,6 +120,7 @@ $(document).ready(function() {
         $("#nav-footer").hide();
         $("#toc-footer").hide();
         $("#share-footer").hide();
+        $("#actions-footer [aria-controls]").attr("aria-expanded", "false");
 
         // show a "navigation" icon when close to the top of the page, 
         // otherwise show a "scroll to the top" icon

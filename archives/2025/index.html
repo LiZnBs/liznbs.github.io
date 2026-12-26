@@ -3,6 +3,7 @@
 <head>
     <!-- so meta -->
     <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
@@ -46,45 +47,18 @@
     
 <link rel="stylesheet" href="/css/style.css">
 
+    
+
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+
     <!-- persian styles -->
     
     <!-- rss -->
     
     
-	<!-- mathjax -->
-	
-		<script type="text/x-mathjax-config">
-		  MathJax.Hub.Config({
-			tex2jax: {
-			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-			  inlineMath: [['$','$']],
-			  displayMath: [['$$','$$']]
-			},
-      TeX: {
-      Macros: {
-        slashed: ["{\\not\\!#1}", 1],
-        unit: "\\mathbb{I}"
-      }
-    }
-		  });
-		</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML"></script>
-	
-  <!-- Matomo -->
-<script>
-  var _paq = window._paq = window._paq || [];
-  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-  _paq.push(['trackPageView']);
-  _paq.push(['enableLinkTracking']);
-  (function() {
-    var u="//blog.liznb.org/matomo/";
-    _paq.push(['setTrackerUrl', u+'matomo.php']);
-    _paq.push(['setSiteId', '1']);
-    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-  })();
-</script>
-<!-- End Matomo Code -->
+    
+    <script defer src="/js/matomo-init.js"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 
 <body class="max-width mx-auto px3 ltr">
@@ -124,6 +98,26 @@
         <div id="archive">
   <ul class="post-list">
     <li class="post-year"><h2>2026</h2></li>
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2026-12-26T21:40:27.422Z" class="dt-updated" itemprop="dateModified">2026-12-27</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2025/07/21/hello-world/">Hello World</a>
+    
+
+
+</span>
+      </li>
+    
       <li class="post-item">
         
     <div class="meta">
@@ -429,26 +423,6 @@
     <div class="meta">
       
         
-          <time datetime="2026-01-28T10:05:39.272Z" class="dt-updated" itemprop="dateModified">2026-01-28</time>
-        
-      
-    </div>
-
-
-        <span>
-    
-        <a class="" href="/2025/07/21/hello-world/">Hello World</a>
-    
-
-
-</span>
-      </li>
-    
-      <li class="post-item">
-        
-    <div class="meta">
-      
-        
           <time datetime="2026-01-05T12:21:57.126Z" class="dt-updated" itemprop="dateModified">2026-01-05</time>
         
       
@@ -564,16 +538,11 @@
 </footer>
 
     </div>
-    <!-- styles -->
-
-
-
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
-
-
     <!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+  
+<script src="/lib/jquery/jquery.min.js"></script>
+
 
 
 
