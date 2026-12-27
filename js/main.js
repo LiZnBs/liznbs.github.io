@@ -31,10 +31,30 @@ $(document).ready(function() {
     }).on("mouseleave blur", function() {
       $("#i-" + this.dataset.action).hide();
     });
-    $("#actions [data-action=share]").click(function(event) {
-      event.preventDefault();
-      $("#share").toggle();
-    });
+    // Copy the post path on the current site, without fragments or tracking parameters.
+    for (const button of document.querySelectorAll(".copy-post-link")) {
+      const label = button.querySelector(".copy-label");
+      const original = label.textContent;
+      let timer;
+      button.addEventListener("click", async () => {
+        const url = new URL(button.dataset.path, location.origin).href;
+        clearTimeout(timer);
+        button.classList.remove("copied");
+        label.textContent = original;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          window.prompt("请手动复制文章链接", url);
+          return;
+        }
+        button.classList.add("copied");
+        label.textContent = "已复制";
+        timer = setTimeout(() => {
+          button.classList.remove("copied");
+          label.textContent = original;
+        }, 1600);
+      });
+    }
     $("#actions [data-action=top], #top-icon-tablet, #actions-footer #top").click(function(event) {
       event.preventDefault();
       $("html,body").stop(true).animate({scrollTop: 0}, "fast");
@@ -119,7 +139,6 @@ $(document).ready(function() {
         // close all submenu"s on scroll
         $("#nav-footer").hide();
         $("#toc-footer").hide();
-        $("#share-footer").hide();
         $("#actions-footer [aria-controls]").attr("aria-expanded", "false");
 
         // show a "navigation" icon when close to the top of the page, 
