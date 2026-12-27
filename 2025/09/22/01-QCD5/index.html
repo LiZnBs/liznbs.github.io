@@ -11,7 +11,7 @@
     <meta name="description" content="第三部分: 还可以做的某些尝试保护ward Identity的模型CI在零温零化学势时显式保护了Ward Identity. $$(p-q) _\mu i \Gamma _\mu(p,q)&#x3D;S^{-1}(p)-S^{-1}(q) $$ 由于裸顶点近似, 在有限温有限化学势下有 $$i\vec{\gamma}\cdot(\vec{p}-\vec{q})+i\gamma _4(\omega">
 <meta property="og:type" content="article">
 <meta property="og:title" content="论文记录-有限温有限化学势QCD-4 未完成的工作">
-<meta property="og:url" content="https://blog.liznb.org/2025/09/22/01-QCD5/index.html">
+<meta property="og:url" content="https://liznbs.github.io/2025/09/22/01-QCD5/index.html">
 <meta property="og:site_name" content="LiZnB&#39;s Blog">
 <meta property="og:description" content="第三部分: 还可以做的某些尝试保护ward Identity的模型CI在零温零化学势时显式保护了Ward Identity. $$(p-q) _\mu i \Gamma _\mu(p,q)&#x3D;S^{-1}(p)-S^{-1}(q) $$ 由于裸顶点近似, 在有限温有限化学势下有 $$i\vec{\gamma}\cdot(\vec{p}-\vec{q})+i\gamma _4(\omega">
 <meta property="og:locale" content="zh_CN">
@@ -165,15 +165,15 @@
 <p>由于裸顶点近似, 在有限温有限化学势下有</p>
 <p>$$i\vec{\gamma}\cdot(\vec{p}-\vec{q})+i\gamma _4(\omega _n-\omega _l)<br>        &#x3D;i\vec{\gamma}\cdot (\vec{p}-\vec{q})A+i\gamma _4\widetilde{\omega} _nC(\widetilde{\omega} _n^2)-i\gamma _4\widetilde{\omega} _lC(\widetilde{\omega} _l^2) $$</p>
 <p>这样的话, C的存在就破坏了Ward Identity, 为了恢复Ward Identity, 需要将裸顶点近似换成BC顶点近似.</p>
-<p><a href="/images/QCD/BC.zip" target="_blank">研究资料保存</a></p>
-<h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><p><a href="/images/QCD/QIN.pdf" target="_blank">BC顶点形式</a></p>
+<p><a href="/assets/01-Physics-Code-Record/02-QCD-Phase-Diagram/code/BC.zip" target="_blank">研究资料保存</a></p>
+<h3 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h3><p><a href="/assets/01-Physics-Code-Record/02-QCD-Phase-Diagram/papers/QIN.pdf" target="_blank">BC顶点形式</a></p>
 <h3 id="没做原因"><a href="#没做原因" class="headerlink" title="没做原因"></a>没做原因</h3><ul>
 <li><p>模型复杂, 修改内容较多</p>
 </li>
 <li><p>CI本身不精确, 其他地方带来的误差可能大于这里</p>
 </li>
 </ul>
-<h2 id="热力学势计算-这一部分在终稿中已经补充计算-见热力学量计算"><a href="#热力学势计算-这一部分在终稿中已经补充计算-见热力学量计算" class="headerlink" title="热力学势计算(这一部分在终稿中已经补充计算,见热力学量计算)"></a><del>热力学势计算</del>(这一部分在终稿中已经补充计算,见<a href="/2026/08/30/01-QCD6/">热力学量计算</a>)</h2><p>根据<a href="/images/QCD/Qin-PHD.pdf" target="_blank">Qin毕业论文</a>, 往往可以通过热力学势判断相变.</p>
+<h2 id="热力学势计算-这一部分在终稿中已经补充计算-见热力学量计算"><a href="#热力学势计算-这一部分在终稿中已经补充计算-见热力学量计算" class="headerlink" title="热力学势计算(这一部分在终稿中已经补充计算,见热力学量计算)"></a><del>热力学势计算</del>(这一部分在终稿中已经补充计算,见<a href="/2026/08/30/01-QCD6/">热力学量计算</a>)</h2><p>根据<a href="/assets/01-Physics-Code-Record/02-QCD-Phase-Diagram/papers/Qin-PHD.pdf" target="_blank">Qin毕业论文</a>, 往往可以通过热力学势判断相变.</p>
 <p>因此需要对CI构造热力学势, 根据上述文章内容, 热力学势为</p>
 <p>$$<br>    \Omega _{AF}^0[\Sigma]&#x3D;-N_fN_c\int\frac{d^4p}{(2\pi)^4}{ln det S^{-1}(p)-\frac{1}{2}tr[1-S_0^{-1}(p)S(p)]}<br>$$</p>
 <p>由于热力学势无穷大, 我们实际算的是两相之间的相对热力学势差.</p>
@@ -181,8 +181,8 @@
 <h3 id="没做原因-1"><a href="#没做原因-1" class="headerlink" title="没做原因"></a>没做原因</h3><ul>
 <li>做差之后仍然发散, 而且由于有Ln项. 不知道对Ln项如何做正规化.</li>
 </ul>
-<h2 id="留数定理"><a href="#留数定理" class="headerlink" title="留数定理"></a>留数定理</h2><h3 id="资料保存"><a href="#资料保存" class="headerlink" title="资料保存"></a>资料保存</h3><p><a href="/images/QCD/other-results/math.tex" target="_blank">TEX代码</a></p>
-<p><a href="/images/QCD/other-results/math.pdf" target="_blank">PDF文件</a></p>
+<h2 id="留数定理"><a href="#留数定理" class="headerlink" title="留数定理"></a>留数定理</h2><h3 id="资料保存"><a href="#资料保存" class="headerlink" title="资料保存"></a>资料保存</h3><p><a href="/assets/01-Physics-Code-Record/02-QCD-Phase-Diagram/data/other-results/math.tex" target="_blank">TEX代码</a></p>
+<p><a href="/assets/01-Physics-Code-Record/02-QCD-Phase-Diagram/data/other-results/math.pdf" target="_blank">PDF文件</a></p>
 <h3 id="没做原因-2"><a href="#没做原因-2" class="headerlink" title="没做原因"></a>没做原因</h3><ul>
 <li>其实也尝试了不少, 但是由于结果不好, 资料没有保存到最后, 只有片段.</li>
 </ul>

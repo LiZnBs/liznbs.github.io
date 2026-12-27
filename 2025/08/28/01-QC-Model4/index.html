@@ -11,7 +11,7 @@
     <meta name="description" content="第三部分:BSE理论部分梳理这一部分理论主要参考姚照千毕业论文第二章§2.1和§2.2以及附录B, 理论比较复杂, 主要是BSE的推导. 关于BSE, 可以参考视频up主.求解矩阵本征值方法参考李柏林毕业论文附录E, 使用幂方法. 代码逻辑梳理这一部分我尝试过继续沿用Wolfram语言编写, 但是实在运行速度上不去, 算一组数据可能要一个星期…所以还是果断用Fortran. 那段时间也是一边摸索F">
 <meta property="og:type" content="article">
 <meta property="og:title" content="QC Model 学习-4 BSE">
-<meta property="og:url" content="https://blog.liznb.org/2025/08/28/01-QC-Model4/index.html">
+<meta property="og:url" content="https://liznbs.github.io/2025/08/28/01-QC-Model4/index.html">
 <meta property="og:site_name" content="LiZnB&#39;s Blog">
 <meta property="og:description" content="第三部分:BSE理论部分梳理这一部分理论主要参考姚照千毕业论文第二章§2.1和§2.2以及附录B, 理论比较复杂, 主要是BSE的推导. 关于BSE, 可以参考视频up主.求解矩阵本征值方法参考李柏林毕业论文附录E, 使用幂方法. 代码逻辑梳理这一部分我尝试过继续沿用Wolfram语言编写, 但是实在运行速度上不去, 算一组数据可能要一个星期…所以还是果断用Fortran. 那段时间也是一边摸索F">
 <meta property="og:locale" content="zh_CN">
@@ -160,7 +160,7 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <h1 id="第三部分-BSE"><a href="#第三部分-BSE" class="headerlink" title="第三部分:BSE"></a>第三部分:BSE</h1><h2 id="理论部分梳理"><a href="#理论部分梳理" class="headerlink" title="理论部分梳理"></a>理论部分梳理</h2><p>这一部分理论主要参考<a href="/images/QC-Model/Yao.pdf" target="_blank">姚照千毕业论文</a>第二章§2.1和§2.2以及附录B, 理论比较复杂, 主要是BSE的推导. 关于BSE, 可以参考视频<a href="https://space.bilibili.com/237894592?spm_id_from=333.788.upinfo.detail.click" target="_blank">up主</a>.<br>求解矩阵本征值方法参考<a href="/images/QC-Model/BolinLi.pdf" target="_blank">李柏林毕业论文</a>附录E, 使用幂方法.</p>
+    <h1 id="第三部分-BSE"><a href="#第三部分-BSE" class="headerlink" title="第三部分:BSE"></a>第三部分:BSE</h1><h2 id="理论部分梳理"><a href="#理论部分梳理" class="headerlink" title="理论部分梳理"></a>理论部分梳理</h2><p>这一部分理论主要参考<a href="/assets/shared/papers/Yao.pdf" target="_blank">姚照千毕业论文</a>第二章§2.1和§2.2以及附录B, 理论比较复杂, 主要是BSE的推导. 关于BSE, 可以参考视频<a href="https://space.bilibili.com/237894592?spm_id_from=333.788.upinfo.detail.click" target="_blank">up主</a>.<br>求解矩阵本征值方法参考<a href="/assets/01-Physics-Code-Record/01-QC-Model/papers/BolinLi.pdf" target="_blank">李柏林毕业论文</a>附录E, 使用幂方法.</p>
 <h2 id="代码逻辑梳理"><a href="#代码逻辑梳理" class="headerlink" title="代码逻辑梳理"></a>代码逻辑梳理</h2><p>这一部分我尝试过继续沿用Wolfram语言编写, 但是实在运行速度上不去, 算一组数据可能要一个星期…所以还是果断用Fortran.</p>
 <p>那段时间也是一边摸索Fortran写法, 一边写程序, 所以可以看到这部分暂时文件管理还是有些混乱.</p>
 <h3 id="FeynCalc包"><a href="#FeynCalc包" class="headerlink" title="FeynCalc包"></a>FeynCalc包</h3><p>FeynCalc包可以帮助简化指标缩并等. 由于BSE公式过于复杂, 一定是需要FeynCalc包协助简化公式.<br><a href="https://github.com/FeynCalc/feyncalc" target="_blank">安装链接</a><br>FeynCalc包在Wolfram Script里面运行效果不好, 其特殊字符需要渲染, 因此还是只能写在Notebook文件中.</p>

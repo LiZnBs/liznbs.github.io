@@ -11,16 +11,16 @@
     <meta name="description" content="介绍在即将结束有限温课题之前, 导师让我研究核聚变中的温度与密度效应. 由于工作比较简单, 调研只用了一天左右.这里记录一下调研的结论. μ子催化核聚变背景利用μ子替代电子, 使得氘核(Deuterium)和氚核(Tritium)之间的距离大大缩短, 从而克服库伦势垒, 促进核聚变反应发生. 由于μ子的质量大约是电子的207倍, 因此它在原子中的轨道半径要小得多, 这使得两个原子核能够更接近彼此.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="调研记录-μ子催化核聚变">
-<meta property="og:url" content="https://blog.liznb.org/2025/11/19/01-fusion/index.html">
+<meta property="og:url" content="https://liznbs.github.io/2025/11/19/01-fusion/index.html">
 <meta property="og:site_name" content="LiZnB&#39;s Blog">
 <meta property="og:description" content="介绍在即将结束有限温课题之前, 导师让我研究核聚变中的温度与密度效应. 由于工作比较简单, 调研只用了一天左右.这里记录一下调研的结论. μ子催化核聚变背景利用μ子替代电子, 使得氘核(Deuterium)和氚核(Tritium)之间的距离大大缩短, 从而克服库伦势垒, 促进核聚变反应发生. 由于μ子的质量大约是电子的207倍, 因此它在原子中的轨道半径要小得多, 这使得两个原子核能够更接近彼此.">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://blog.liznb.org/images/Fusion/T.png">
+<meta property="og:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/03-Muon-Catalyzed-fusion/figures/T.png">
 <meta property="article:published_time" content="2025-11-19T07:00:00.000Z">
 <meta property="article:modified_time" content="2026-01-05T12:17:08.461Z">
 <meta property="article:author" content="LiZnB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://blog.liznb.org/images/Fusion/T.png">
+<meta name="twitter:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/03-Muon-Catalyzed-fusion/figures/T.png">
     
     
       
@@ -238,7 +238,7 @@
   </tr>
 </table>
 
-<h3 id="计算结果"><a href="#计算结果" class="headerlink" title="计算结果"></a>计算结果</h3><p>积分上限取$E_{uplim}&#x3D;300KeV$, 结果如下所示<br><img src="/images/Fusion/T.png" alt="RealDSE" style="width:80%;display:block;margin:0 auto;"/></p>
+<h3 id="计算结果"><a href="#计算结果" class="headerlink" title="计算结果"></a>计算结果</h3><p>积分上限取$E_{uplim}&#x3D;300KeV$, 结果如下所示<br><img src="/assets/01-Physics-Code-Record/03-Muon-Catalyzed-fusion/figures/T.png" alt="RealDSE" style="width:80%;display:block;margin:0 auto;"/></p>
 <p>得到的结果与<a href="https://arxiv.org/pdf/1701.02756" target="_blank">文献</a>结果完全一致.</p>
 <h2 id="D-T-mu-rightarrow-alpha-n-mu"><a href="#D-T-mu-rightarrow-alpha-n-mu" class="headerlink" title="$D+T+\mu^-\rightarrow\alpha+n+\mu^-$"></a>$D+T+\mu^-\rightarrow\alpha+n+\mu^-$</h2><p>由于$t\mu+dd\rightarrow dt\mu+d$这个反应需要时间较长, 因此主导整个反应进程. 我们需要计算它的反应速率.</p>
 <p>分子形成率为:</p>
@@ -252,7 +252,7 @@
 <li>$P_{K_i}(T)$是温度为T时, 初态不同转动能级的占据概率, 有<br>$$P_{K_i}(T)&#x3D;\frac{(2K_i+1)\xi(K_i)e^{-E_{K_i}&#x2F;kT}}{\Sigma_{K_i}(2K_i+1)\xi(K_i)e^{-E_{K_i}&#x2F;kT}}$$<br>由于在dd交换下的总对称性,<br>$$\xi(K_i)&#x3D;\begin{cases}\frac{1}{3}, &amp; K_i&#x3D;odd\\frac{2}{3}, &amp; K_i&#x3D;even\end{cases}$$</li>
 <li>如果考虑共振宽度, $\delta$函数可以用Lorentzian函数代替:<br>$$\delta(E-E_{K_iK_f}^{res})\rightarrow \frac{\Gamma_{K_iK_f}&#x2F;2\pi}{(E-E_{K_iK_f}^{res})^2+(\Gamma_{K_iK_f}&#x2F;2)^2}$$</li>
 </ul>
-<h1 id="资料整理"><a href="#资料整理" class="headerlink" title="资料整理"></a>资料整理</h1><p><a href="/images/Fusion/fusion.pdf" target="_blank">Notes</a></p>
+<h1 id="资料整理"><a href="#资料整理" class="headerlink" title="资料整理"></a>资料整理</h1><p><a href="/assets/01-Physics-Code-Record/03-Muon-Catalyzed-fusion/papers/fusion.pdf" target="_blank">Notes</a></p>
 <p><a href="https://arxiv.org/pdf/1701.02756" target="_blank">两体聚变Notebook代码</a></p>
 
   </div>

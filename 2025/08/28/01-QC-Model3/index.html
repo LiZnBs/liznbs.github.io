@@ -11,18 +11,18 @@
     <meta name="description" content="第二部分:复DSE理论部分梳理这一部分理论复杂一些, 代码实现更加复杂, 一般有两种方法: 直接迭代法以及围道积分法. 而受限于当时的水平，我的方法和这两种不同, 实际上是围道积分法, 但是效率不是最高. 理论主要参考李柏林毕业论文第二章§2.3, 主要涉及解析延拓, 围道积分. 核心公式: 式(2.40-46) 整个流程分成几步:  确定围道: 由 $k_+^2&#x3D;k^2-\eta_+^">
 <meta property="og:type" content="article">
 <meta property="og:title" content="QC Model 学习-3 复DSE">
-<meta property="og:url" content="https://blog.liznb.org/2025/08/28/01-QC-Model3/index.html">
+<meta property="og:url" content="https://liznbs.github.io/2025/08/28/01-QC-Model3/index.html">
 <meta property="og:site_name" content="LiZnB&#39;s Blog">
 <meta property="og:description" content="第二部分:复DSE理论部分梳理这一部分理论复杂一些, 代码实现更加复杂, 一般有两种方法: 直接迭代法以及围道积分法. 而受限于当时的水平，我的方法和这两种不同, 实际上是围道积分法, 但是效率不是最高. 理论主要参考李柏林毕业论文第二章§2.3, 主要涉及解析延拓, 围道积分. 核心公式: 式(2.40-46) 整个流程分成几步:  确定围道: 由 $k_+^2&#x3D;k^2-\eta_+^">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://blog.liznb.org/images/QC-Model/weidao.png">
-<meta property="og:image" content="https://blog.liznb.org/images/QC-Model/Compare_real-dse_complex-dse-on-real-axis_A_Tue-13-Aug-2024-15.44.10.png">
-<meta property="og:image" content="https://blog.liznb.org/images/QC-Model/Compare_real-dse_complex-dse-on-real-axis_B_Tue-13-Aug-2024-15.44.11.png">
+<meta property="og:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/01-QC-Model/figures/weidao.png">
+<meta property="og:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/01-QC-Model/figures/Compare_real-dse_complex-dse-on-real-axis_A_Tue-13-Aug-2024-15.44.10.png">
+<meta property="og:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/01-QC-Model/figures/Compare_real-dse_complex-dse-on-real-axis_B_Tue-13-Aug-2024-15.44.11.png">
 <meta property="article:published_time" content="2025-08-28T07:02:00.000Z">
 <meta property="article:modified_time" content="2026-01-29T11:27:03.023Z">
 <meta property="article:author" content="LiZnB">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://blog.liznb.org/images/QC-Model/weidao.png">
+<meta name="twitter:image" content="https://liznbs.github.io/assets/01-Physics-Code-Record/01-QC-Model/figures/weidao.png">
     
     
       
@@ -165,12 +165,12 @@
 
   <div class="content e-content" itemprop="articleBody">
     <h1 id="第二部分-复DSE"><a href="#第二部分-复DSE" class="headerlink" title="第二部分:复DSE"></a>第二部分:复DSE</h1><h2 id="理论部分梳理"><a href="#理论部分梳理" class="headerlink" title="理论部分梳理"></a>理论部分梳理</h2><p>这一部分理论复杂一些, 代码实现更加复杂, 一般有两种方法: 直接迭代法以及围道积分法. 而受限于当时的水平，我的方法和这两种不同, 实际上是围道积分法, 但是效率不是最高.</p>
-<p>理论主要参考<a href="/images/QC-Model/BolinLi.pdf" target="_blank">李柏林毕业论文</a>第二章§2.3, 主要涉及解析延拓, 围道积分.</p>
+<p>理论主要参考<a href="/assets/01-Physics-Code-Record/01-QC-Model/papers/BolinLi.pdf" target="_blank">李柏林毕业论文</a>第二章§2.3, 主要涉及解析延拓, 围道积分.</p>
 <p>核心公式: 式(2.40-46)</p>
 <p>整个流程分成几步:</p>
 <ol>
 <li><p>确定围道: 由 $k_+^2&#x3D;k^2-\eta_+^2M^2+2\eta_+k\cdot P$ 这样的点位于复平面的抛物线上。</p>
- <img src="/images/QC-Model/weidao.png" alt="围道" style="width:50%;display:block;margin:0 auto;"/>
+ <img src="/assets/01-Physics-Code-Record/01-QC-Model/figures/weidao.png" alt="围道" style="width:50%;display:block;margin:0 auto;"/>
 
 <p> 围道有三条边界: 1. $k&#x3D;\Lambda$; 2. $z&#x3D;1$; 3. $z&#x3D;-1$，也就是一条积分截断边界，抛物线的两条对称线，这三条边界需要分别计算。</p>
 </li>
@@ -270,10 +270,10 @@
 </table>
 
 <h2 id="结果检验"><a href="#结果检验" class="headerlink" title="结果检验"></a>结果检验</h2><p>将复DSE在实轴的AB数值与实DSE比对, 比较接近即可. 参照图如下:</p>
-<img src="/images/QC-Model/Compare_real-dse_complex-dse-on-real-axis_A_Tue-13-Aug-2024-15.44.10.png" alt="compareA" style="width:80%;display:block;margin:0 auto;"/>
+<img src="/assets/01-Physics-Code-Record/01-QC-Model/figures/Compare_real-dse_complex-dse-on-real-axis_A_Tue-13-Aug-2024-15.44.10.png" alt="compareA" style="width:80%;display:block;margin:0 auto;"/>
 <p style="font-size: 12px; color: #888; font-style: italic; margin: 8px 0 20px 0; text-align: center;">实轴A与实DSEA值对比</p>
 
-<img src="/images/QC-Model/Compare_real-dse_complex-dse-on-real-axis_B_Tue-13-Aug-2024-15.44.11.png" alt="compareB" style="width:80%;display:block;margin:0 auto;"/>
+<img src="/assets/01-Physics-Code-Record/01-QC-Model/figures/Compare_real-dse_complex-dse-on-real-axis_B_Tue-13-Aug-2024-15.44.11.png" alt="compareB" style="width:80%;display:block;margin:0 auto;"/>
 <p style="font-size: 12px; color: #888; font-style: italic; margin: 8px 0 0 0; text-align: center;">实轴B与实DSEB值对比</p>
   </div>
   <!-- 许可协议标签，浅绿色背景，文章后另起一行 -->
