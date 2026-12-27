@@ -1,158 +1,111 @@
-// A local search script with the help of
-// [hexo-generator-search](https://github.com/PaicHyperionDev/hexo-generator-search)
-// Copyright (C) 2015
-// Joseph Pan <http://github.com/wzpan>
-// Shuhao Mao <http://github.com/maoshuhao>
-// This library is free software; you can redistribute it and/or modify
-// it under the terms of the GNU Lesser General Public License as
-// published by the Free Software Foundation; either version 2.1 of the
-// License, or (at your option) any later version.
-//
-// This library is distributed in the hope that it will be useful, but
-// WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-// Lesser General Public License for more details.
-//
-// You should have received a copy of the GNU Lesser General Public
-// License along with this library; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
-// 02110-1301 USA
-//
-// Modified by:
-// Pieter Robberechts <http://github.com/probberechts>
+(() => {
+  'use strict';
+  const indexURL = document.currentScript.dataset.index;
+  const input = document.getElementById('search-input');
+  const status = document.getElementById('search-status');
+  const hint = document.getElementById('search-hint');
+  const list = document.getElementById('search-result');
+  const retry = document.getElementById('search-retry');
+  let posts;
 
-/*exported searchFunc*/
-var searchFunc = function(path, searchId, contentId) {
-
-  function stripHtml(html) {
-    html = html.replace(/<style([\s\S]*?)<\/style>/gi, "");
-    html = html.replace(/<script([\s\S]*?)<\/script>/gi, "");
-    html = html.replace(/<figure([\s\S]*?)<\/figure>/gi, "");
-    html = html.replace(/<\/div>/ig, "\n");
-    html = html.replace(/<\/li>/ig, "\n");
-    html = html.replace(/<li>/ig, "  *  ");
-    html = html.replace(/<\/ul>/ig, "\n");
-    html = html.replace(/<\/p>/ig, "\n");
-    html = html.replace(/<br\s*[\/]?>/gi, "\n");
-    html = html.replace(/<[^>]+>/ig, "");
-    return html;
-  }
-
-  function getAllCombinations(keywords) {
-    var i, j, result = [];
-
-    for (i = 0; i < keywords.length; i++) {
-        for (j = i + 1; j < keywords.length + 1; j++) {
-            result.push(keywords.slice(i, j).join(" "));
-        }
+  function highlight(element, text, pattern) {
+    let start = 0;
+    for (const match of text.matchAll(pattern)) {
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      element.append(text.slice(start, match.index), mark);
+      start = match.index + match[0].length;
     }
-    return result;
+    element.append(text.slice(start));
   }
 
-  $.ajax({
-    url: path,
-    dataType: "xml",
-    success: function(xmlResponse) {
-      // get the contents from search data
-      var datas = $("entry", xmlResponse).map(function() {
-        return {
-          title: $("title", this).text(),
-          content: $("content", this).text(),
-          url: $("link", this).attr("href")
-        };
-      }).get();
+  function excerpt(text, pattern) {
+    // Keep literal TeX searchable but shorten unrelated equations in the preview.
+    const preview = text.replace(/\$\$[^$]*\$\$|\$[^$\n]+\$/g, formula => {
+      if (formula.search(pattern) >= 0) return formula;
+      const inner = formula.slice(1, -1);
+      return /^[\w(),.+-]{1,16}$/.test(inner) ? inner : '〔公式〕';
+    });
+    const match = preview.matchAll(pattern).next().value;
+    const hit = match?.index ?? 0;
+    const line = preview.lastIndexOf('\n', hit) + 1;
+    const start = Math.max(line, hit - 36);
+    const minimum = hit + (match?.[0].length || 0);
+    const stop = preview.indexOf('\n', Math.max(start + 16, minimum));
+    const end = Math.min(stop < 0 ? preview.length : stop, Math.max(start + 110, minimum));
+    const part = preview.slice(start, end).trim().replace(/〔(?:公式?)?$/u, '');
+    const cut = end < preview.length && end !== stop;
+    return (start > line ? '…' : '') + part + (cut ? '…' : '');
+  }
 
-      var $input = document.getElementById(searchId);
-      if (!$input) { return; }
-      var $resultContent = document.getElementById(contentId);
+  function result(post, pattern) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = post.url;
+    highlight(link, post.title, pattern);
+    const date = document.createElement('time');
+    date.dateTime = date.textContent = post.date;
+    const snippet = document.createElement('p');
+    highlight(snippet, excerpt(post.text, pattern), pattern);
+    item.append(link, date, snippet);
+    return item;
+  }
 
-      $input.addEventListener("input", function(){
-        var resultList = [];
-        var keywords = getAllCombinations(this.value.trim().toLowerCase().split(" "))
-          .sort(function(a,b) { return b.split(" ").length - a.split(" ").length; });
-        $resultContent.innerHTML = "";
-        if (this.value.trim().length <= 0) {
-          return;
-        }
-        // perform local searching
-        datas.forEach(function(data) {
-          var matches = 0;
-          if (!data.title || data.title.trim() === "") {
-            data.title = "Untitled";
-          }
-          var dataTitle = data.title.trim().toLowerCase();
-          var dataTitleLowerCase = dataTitle.toLowerCase();
-          var dataContent = stripHtml(data.content.trim());
-          var dataContentLowerCase = dataContent.toLowerCase();
-          var dataUrl = data.url;
-          var indexTitle = -1;
-          var indexContent = -1;
-          var firstOccur = -1;
-          // only match artiles with not empty contents
-          if (dataContent !== "") {
-            keywords.forEach(function(keyword) {
-              indexTitle = dataTitleLowerCase.indexOf(keyword);
-              indexContent = dataContentLowerCase.indexOf(keyword);
+  function search() {
+    if (!posts) return;
+    list.replaceChildren();
+    const query = input.value.trim().toLowerCase();
+    if (!query) {
+      status.textContent = '共 ' + posts.length + ' 篇文章';
+      hint.hidden = false;
+      hint.textContent = '多个关键词用空格分隔';
+      return;
+    }
 
-              if( indexTitle >= 0 || indexContent >= 0 ){
-                matches += 1;
-                if (indexContent < 0) {
-                  indexContent = 0;
-                }
-                if (firstOccur < 0) {
-                  firstOccur = indexContent;
-                }
-              }
-            });
-          }
-          // show search results
-          if (matches > 0) {
-            var searchResult = {};
-            searchResult.rank = matches;
-            searchResult.str = "<li><a href='"+ dataUrl +"' class='search-result-title'>"+ dataTitle +"</a>";
-            if (firstOccur >= 0) {
-              // cut out 100 characters
-              var start = firstOccur - 20;
-              var end = firstOccur + 80;
+    const words = [...new Set(query.split(/\s+/))].sort((a, b) => b.length - a.length);
+    // Treat input such as C++, [x] and TeX commands as literal text.
+    const escaped = words.map(word => word.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'));
+    const pattern = new RegExp(escaped.join('|'), 'giu');
+    const matches = [];
+    for (const post of posts) {
+      if (!words.every(word => post.titleKey.includes(word) || post.textKey.includes(word))) continue;
+      const rank = post.titleKey === query ? Infinity :
+        words.filter(word => post.titleKey.includes(word)).length;
+      matches.push({post, rank});
+    }
+    matches.sort((a, b) => b.rank - a.rank);
+    const results = document.createDocumentFragment();
+    for (const {post} of matches) results.append(result(post, pattern));
+    list.append(results);
+    status.textContent = '找到 ' + matches.length + ' 篇文章';
+    hint.hidden = matches.length > 0;
+    if (!matches.length) hint.textContent = '没有匹配的文章，试试更短的关键词。';
+  }
 
-              if(start < 0){
-                start = 0;
-              }
-
-              if(start == 0){
-                end = 100;
-              }
-
-              if(end > dataContent.length){
-                end = dataContent.length;
-              }
-
-              var matchContent = dataContent.substring(start, end);
-
-              // highlight all keywords
-              var regS = new RegExp(keywords.join("|"), "gi");
-              matchContent = matchContent.replace(regS, function(keyword) {
-                return "<em class=\"search-keyword\">"+keyword+"</em>";
-              });
-
-              searchResult.str += "<p class=\"search-result\">" + matchContent +"...</p>";
-            }
-            searchResult.str += "</li>";
-            resultList.push(searchResult);
-          }
-        });
-        if (resultList.length) {
-          resultList.sort(function(a, b) {
-              return b.rank - a.rank;
-          });
-          var result ="<ul class=\"search-result-list\">";
-          for (var i = 0; i < resultList.length; i++) {
-            result += resultList[i].str;
-          }
-          result += "</ul>";
-          $resultContent.innerHTML = result;
-        }
+  async function load() {
+    retry.hidden = true;
+    hint.hidden = true;
+    status.textContent = '正在加载索引…';
+    try {
+      const response = await fetch(indexURL, {mode: 'same-origin'});
+      if (!response.ok) throw new Error('Search index unavailable');
+      const data = await response.json();
+      posts = data.map(post => {
+        if (new URL(post.url, location.href).origin !== location.origin) throw new Error('Invalid article URL');
+        return {...post, titleKey: post.title.toLowerCase(), textKey: post.text.toLowerCase()};
       });
+    } catch {
+      status.textContent = '索引加载失败';
+      retry.hidden = false;
+      return;
     }
-  });
-};
+    search();
+  }
+
+  input.addEventListener('input', event => { if (!event.isComposing) search(); });
+  input.addEventListener('compositionend', search);
+  window.addEventListener('pageshow', event => { if (event.persisted) search(); });
+  retry.addEventListener('click', load);
+  load();
+})();
+

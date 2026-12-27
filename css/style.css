@@ -695,6 +695,12 @@ body {
   filter: none;
   -webkit-filter: none;
 }
+@media screen and (min-width: 481px) and (max-width: 540px) {
+  #header #nav ul li:not(:last-child),
+  #header #nav ul li:not(:last-child) a {
+    margin-right: 8px;
+  }
+}
 @media screen and (max-width: 480px) {
   #header #title {
     display: table;
@@ -995,17 +1001,16 @@ body {
   background-repeat: repeat-x;
 }
 #footer-post #nav-footer ul {
-  display: table;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  column-gap: 12px;
   margin: 0;
   padding: 0;
-  width: 100%;
   list-style-type: none;
 }
 #footer-post #nav-footer ul li {
-  display: inline-table;
-  padding: 10px;
-  width: 20%;
-  vertical-align: middle;
+  padding: 10px 0;
 }
 #footer-post #actions-footer {
   overflow: auto;
@@ -1353,6 +1358,12 @@ article .content .caption {
   vertical-align: middle;
   line-height: 20px;
 }
+@media (max-width: 390px) {
+  #footer li:not(:last-child),
+  #footer li:not(:last-child) a {
+    margin-right: 6px;
+  }
+}
 @media (min-width: 39rem) {
   #footer {
     display: flex;
@@ -1393,51 +1404,92 @@ article .content .caption {
 .pagination a:hover:not(.active) {
   color: #383838;
 }
-.search-input {
-  padding: 4px 7px;
+#search .search-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+#search .search-heading h1 {
+  margin: 0;
+}
+#search #search-status,
+#search #search-hint,
+#search time {
+  color: #666;
+}
+#search .search-box {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 12px;
+  border: 1px solid #8c8c8c;
+  border-radius: 6px;
+  color: #666;
+}
+#search .search-box:focus-within {
+  border-color: #2bbc8a;
+  box-shadow: 0 0 0 2px rgba(43,188,138,0.14);
+}
+#search #search-input {
   width: 100%;
-  outline: none;
-  border: solid 1px #8c8c8c;
-  border-radius: 5px;
-  background-color: #fff;
-  color: #383838;
-  font-size: 1.2rem;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-}
-.search-input:focus {
-  border: solid 1px #2bbc8a;
-}
-#search-result ul.search-result-list {
+  min-width: 0;
+  height: 46px;
   padding: 0;
-  list-style-type: none;
-}
-#search-result li {
-  margin: 2em auto;
-}
-#search-result a.search-result-title {
-  background-image: none;
+  border: none;
+  outline: none;
+  background: transparent;
   color: #383838;
-  text-transform: capitalize;
-  font-weight: bold;
-  line-height: 1.2;
+  font: inherit;
+  font-size: 16px;
 }
-#search-result p.search-result {
-  overflow: hidden;
-  margin: 0.4em auto;
-  max-height: 13em;
-  text-align: justify;
-  font-size: 0.8em;
+#search #search-hint,
+#search #search-retry {
+  margin-top: 12px;
 }
-#search-result em.search-keyword {
-  border-bottom: 1px dashed #d480aa;
-  color: #d480aa;
-  font-weight: bold;
-}
-.search-no-result {
-  display: none;
-  padding-bottom: 0.5em;
+#search #search-retry {
+  padding: 6px 12px;
+  border: 1px solid #2bbc8a;
+  border-radius: 5px;
+  background: #fff;
   color: #383838;
+  cursor: pointer;
+  font: inherit;
+}
+#search #search-result {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#search #search-result li {
+  margin: 0;
+  padding: 1.25rem 0;
+}
+#search #search-result li + li {
+  border-top: 1px solid rgba(102,102,102,0.18);
+}
+#search #search-result a {
+  background: none;
+  font-weight: bold;
+}
+#search #search-result a:hover,
+#search #search-result a:focus-visible {
+  text-decoration: underline;
+}
+#search #search-result time {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: 0.82rem;
+}
+#search #search-result p {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#search #search-result mark {
+  background: rgba(43,188,138,0.22);
+  color: inherit;
 }
 #tag-cloud .tag-cloud-title {
   color: #666;
@@ -1713,6 +1765,14 @@ code {
 #header-post #actions {
   direction: ltr !important;
 }
+article .e-content .table-block > div {
+  overflow-x: auto;
+  justify-content: flex-start !important;
+}
+article .e-content .table-block > div > table {
+  margin-inline: auto;
+  overflow: visible;
+}
 article .content mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
@@ -1735,6 +1795,7 @@ pre,
   max-height: 400px;
   overflow-y: auto;
 }
+article .content mjx-container.math-scroll,
 article .content br + mjx-container:not([display]):has(mjx-mtable) {
   display: inline-block;
   max-width: 100%;
@@ -1749,33 +1810,67 @@ article .content br + mjx-container:not([display]):has(mjx-mtable) {
 }
 article .content .album-photo {
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
-article .content .album-photo:has(> .album-download) > img {
+article .content .album-photo > img[data-downloadable] {
   margin-bottom: 0 !important;
 }
-article .content .album-photo a.album-download {
+article .content .album-photo > a.album-download {
   display: inline-flex;
+  align-self: center;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  margin: 10px auto 22px;
+  margin: 6px auto 36px;
   padding: 0 16px;
   min-height: 42px;
-  border: 1px solid #a7d7c6;
+  border: 1px solid #2bbc8a;
   border-radius: 7px;
-  background: #f3fbf7;
-  color: #17684d;
+  background: #fff;
+  color: #2bbc8a;
   font-size: 14px;
+  font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
 }
-article .content .album-photo a.album-download:hover {
-  background: #e2f5ee;
-  border-color: #479d7d;
+article .content .album-photo > a.album-download:visited,
+article .content .album-photo > a.album-download:hover,
+article .content .album-photo > a.album-download:focus,
+article .content .album-photo > a.album-download:active {
+  color: #2bbc8a;
 }
-article .content .album-photo a.album-download:focus-visible {
-  outline: 2px solid #17684d;
+article .content .album-photo > a.album-download:hover {
+  background: rgba(43,188,138,0.06);
+}
+article .content .album-photo > a.album-download:focus-visible {
+  outline: 2px solid #2bbc8a;
   outline-offset: 3px;
+}
+#categories-album .post-item {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+#categories-album .post-item > img {
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+#categories-album .post-item .album-info {
+  display: contents;
+}
+@media (max-width: 480px) {
+  #categories-album .post-item {
+    gap: 20px;
+  }
+  #categories-album .post-item .album-info {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 6px;
+  }
 }
